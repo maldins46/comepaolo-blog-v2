@@ -23,10 +23,10 @@ permalink: /about/
           I'm a <strong>software engineer</strong>, currently based in Milan. I was born and raised in Jesi, a small town in central Italy. I moved to Milan for work and because (unpopular opinion) I actually like the city.
         </p>
         <p>
-          Writing is how we clarify our thoughts, share our projects, and truly master a topic. It forces us to slow down and deepen our understanding. This place is a <strong>retrospective</strong>: a way for me to document past projects, ensure I don't forget the lessons I've learned, and value the path that brought me here.
+          Writing is how we clarify our thoughts, share our projects, and truly master a topic. It forces us to slow down and deepen our understanding. This place is a <strong>retrospective</strong>: it's primarily a space for me, to document past projects, ensure I don't forget the lessons I've learned, and value the path that brought me here.
         </p>
         <p>
-          Enjoy the reading!
+          For anyone other than me, if any: enjoy the reading! For the future me: welcome back :) Time to remember what you've built during your journey.
         </p>
       </div>
     </div>
