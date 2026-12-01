@@ -11,7 +11,7 @@ Saturday, November 28th. A cold autumn morning in Milan.
 For a few days a year, the trees here turn colours you don't get to see the rest of the time, and they frame the city's mix of buildings, from the Liberty-style palazzine to the glass towers, in a way that makes the whole place look alive. The sun is out, the air is cold and sharp, and the city is waking up. The weekend has finally arrived, with that usual feeling of freedom after a full week.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/autumn.jpg" alt="The Naviglio Martesana in autumn">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/autumn.jpg" alt="Milan in autumn">
   <figcaption>A small glimpse of the milanese fall. Shoot near Porta Nuova, November 2026.</figcaption>
 </figure>
 
