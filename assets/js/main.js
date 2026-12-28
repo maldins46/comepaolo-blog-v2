@@ -118,14 +118,19 @@
   }, { rootMargin: '-56px 0px 9999px 0px', threshold: [0, 1] }).observe(title);
 })();
 
-// Article TOC: reveal it once the header has scrolled out of view
+// Article TOC: reveal it, or the section name in the bar on small screens,
+// once the header has scrolled out of view
 (function () {
   var toc = document.getElementById('articleToc');
   var header = document.getElementById('articleHeader');
+  var nav = document.getElementById('siteNav');
   if (!toc || !header || !window.IntersectionObserver) return;
+  var hasSections = toc.querySelectorAll('.toc-h2').length > 2;
 
   var observer = new IntersectionObserver(function (entries) {
-    toc.classList.toggle('visible', !entries[0].isIntersecting);
+    var past = !entries[entries.length - 1].isIntersecting;
+    toc.classList.toggle('visible', past);
+    nav.classList.toggle('is-reading', past && hasSections);
   }, { rootMargin: '-56px 0px 0px 0px' }); // account for the sticky nav
 
   observer.observe(header);
@@ -137,6 +142,7 @@
   if (!toc) return;
   var links = toc.querySelectorAll('.toc-link');
   var chapters = toc.querySelectorAll('.toc-h2');
+  var sectionName = document.querySelector('.nav-section-name');
   var headings = Array.prototype.map.call(links, function (link) {
     return document.getElementById(link.getAttribute('data-toc-target'));
   }).filter(Boolean);
@@ -160,7 +166,9 @@
     // Only expand the sub-chapter list of the chapter currently being read
     var section = link && (link.getAttribute('data-toc-parent') || link.getAttribute('data-toc-target'));
     chapters.forEach(function (li) {
-      li.classList.toggle('expanded', li.getAttribute('data-toc-section') === section);
+      var isCurrent = li.getAttribute('data-toc-section') === section;
+      li.classList.toggle('expanded', isCurrent);
+      if (isCurrent) sectionName.textContent = li.querySelector('.toc-link').textContent;
     });
   }
 
@@ -175,6 +183,38 @@
   }, { passive: true });
 
   updateActive();
+})();
+
+// Article TOC on small screens: a list that drops down from the section name
+(function () {
+  var toc = document.getElementById('articleToc');
+  var btn = document.getElementById('navSection');
+  if (!toc || !btn) return;
+  btn.hidden = false;
+
+  function setOpen(open) {
+    toc.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }
+
+  btn.addEventListener('click', function () { setOpen(!toc.classList.contains('open')); });
+
+  // Close after picking a section, or on a tap anywhere else
+  document.addEventListener('click', function (e) {
+    if (btn.contains(e.target)) return;
+    if (!toc.contains(e.target) || e.target.closest('.toc-link')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !toc.classList.contains('open')) return;
+    setOpen(false);
+    btn.focus();
+  });
+
+  // Back at the top the button is gone, so its list goes too
+  new MutationObserver(function () {
+    if (!btn.offsetParent) setOpen(false);
+  }).observe(document.getElementById('siteNav'), { attributes: true, attributeFilter: ['class'] });
 })();
 
 // Article image lightbox: click to open, zoom (wheel/pinch/double-click), pan

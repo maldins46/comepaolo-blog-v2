@@ -3,7 +3,13 @@
     {%- if page.url != '/' -%}
     <svg class="nav-logo-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>
     {%- endif -%}
-    <span class="nav-logo-slash">/</span>comepaolo</a>
+    <span class="nav-logo-text"><span class="nav-logo-slash">/</span>comepaolo</span></a>
+  {% if page.layout == 'post' %}
+  <button type="button" class="nav-section" id="navSection" aria-expanded="false" aria-controls="articleToc" hidden>
+    <span class="nav-section-name"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  {% endif %}
   <div class="nav-links">
     <a class="nav-link{% if page.url == '/about/' %} active{% endif %}" href="{{ site.baseurl }}/about/">About</a>
     {% include theme-toggle.html %}

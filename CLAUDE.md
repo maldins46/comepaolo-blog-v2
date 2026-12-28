@@ -60,6 +60,7 @@ Theme switching is CSS-based: `data-theme="light"` or `data-theme="dark"` attrib
 - **Homepage nav**: hidden over the hero, appears once the hero title scrolls away (`.nav--home`, `.is-scrolled`)
 - **Article nav**: transparent over the cover, turns solid when the title reaches it (`.nav--cover`, `.is-scrolled`)
 - **Article TOC**: reveal and active-section highlight
+- **Section name in the bar**: under 1024px, past the article header, the nav shows the current section and opens the TOC as a dropdown (`.is-reading`, `#navSection`; only with 3+ sections)
 - **Lightbox**: click or Enter/Space on article images; Escape closes
 - **Console easter egg**: greeting plus `ls()` and `cat(name)`, which read the sitemap and rendered pages (depends on `#articleContent`, `.about-bio` and `.legal-content`)
 - **Share row**: copy link and native share sheet; social links are plain URLs in `_includes/share.html` (no third-party scripts)
