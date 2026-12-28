@@ -6,7 +6,7 @@ permalink: /about/
 
 <div class="about-inner">
   <div class="about-intro">
-    <img src="{{ site.baseurl }}/assets/images/myself.jpg" alt="Riccardo Maldini" class="about-avatar">
+    <img src="{{ site.baseurl }}/assets/images/profile.jpg" width="96" height="96" alt="Riccardo Maldini" class="about-avatar">
     <div class="about-text">
       <h1>Who I am, and what's this space</h1>
       <div class="about-bio">
