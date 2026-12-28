@@ -4,7 +4,6 @@ date: 2026-08-21
 excerpt: "A REST endpoint that timed out because something three hops away was slow. That is how I ended up reading about CQRS, Event Sourcing, Asynchronous Request-Reply and Event-Driven Architecture."
 tags: [architecture, cqrs, event-sourcing, eda, backend]
 image: /assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/cover-image.jpg
-featured: true
 ---
 
 It all started with the same suggestion arriving from two different directions.
