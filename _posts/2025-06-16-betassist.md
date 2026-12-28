@@ -3,7 +3,7 @@ title: "Live Scores, Real Pride: The Story Behind BetAssist"
 date: 2025-06-16
 excerpt: "\"What's the project you're most proud of?\" Every software developer has faced this question at least once. And that's what I responded. Meet BetAssist, my first end-to-end software product."
 tags: [projects, java, android, sport]
-image: /assets/article_images/2025-06-16-betassist/cover-image.png
+image: /assets/article_images/2025-06-16-betassist/cover-image.jpg
 ---
 
 **"What's the project you're most proud of?"**
@@ -21,7 +21,7 @@ I paused for a few seconds. I had worked on many projects over the years, so pic
 That was my bet.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/header.png" alt="First BetAssist header on the Google Play store.">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/header.webp" width="1024" height="500" alt="First BetAssist header on the Google Play store.">
   <figcaption>First BetAssist header on the Google Play store.</figcaption>
 </figure>
 
@@ -57,7 +57,7 @@ By the time I finished, I was ready to move on to something of my own.
 The first version of BetAssist was simple: a **betslip editor**.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/mascotte.jpg" alt="The BetAssist Mascotte">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/mascotte.webp" width="1626" height="566" alt="The BetAssist Mascotte">
   <figcaption>BetAssist had a mascotte also. It didn't have a name, but was used on some of the graphics and logo, inspired by the Android original logo.</figcaption>
 </figure>
 
@@ -80,7 +80,7 @@ I didn't want to get tangled in web scraping, and there was no chance I'd enter 
 The free tier was generous and perfect for my needs. Even today, I think it's a gem: live scores (with a ~10-minute delay), solid coverage, and reasonable rate limits. For a small monthly fee, you could even unlock global data—but I never needed to.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/architecture.png" alt="Architecture Overview">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/architecture.webp" width="2000" height="901" alt="Architecture Overview">
   <figcaption>Quick overview on the BetAssist Architecture</figcaption>
 </figure>
 
@@ -102,7 +102,7 @@ And it was the best feeling in the world.
 With the app working, I couldn't wait to share it with the world. I created a developer account on the Google Play Store and prepared for launch.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/screens.jpg" alt="Original Screenshots">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-06-16-betassist/screens.webp" width="1640" height="594" alt="Original Screenshots">
   <figcaption>Original screenshots from the BetAssist app.</figcaption>
 </figure>
 

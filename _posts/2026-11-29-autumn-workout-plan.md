@@ -11,7 +11,7 @@ Saturday, November 28th. A cold autumn morning in Milan.
 For a few days a year, the trees here turn colours you don't get to see the rest of the time, and they frame the city's mix of buildings, from the Liberty-style palazzine to the glass towers, in a way that makes the whole place look alive. The sun is out, the air is cold and sharp, and the city is waking up. The weekend has finally arrived, with that usual feeling of freedom after a full week.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/autumn.jpg" alt="Milan in autumn">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/autumn.webp" width="2000" height="1677" alt="Milan in autumn">
   <figcaption>A small glimpse of the Milanese autumn. Shot near Porta Nuova, November 2026</figcaption>
 </figure>
 
@@ -61,14 +61,14 @@ Before you start, INTERVIEW ME about:
 From there I kept iterating with my friend Claude: asking things, learning new things, doing some research outside the chat, and iterating again. After a few days I had something I was convinced by: **a twelve-week mesocycle** (6 September to 28 November), with three gym sessions a week (Monday, Wednesday, Friday) and a 10k run every Sunday, split into blocks:
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/plan.png" alt="Overview of the twelve-week plan and its blocks">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/plan.webp" width="2000" height="676" alt="Overview of the twelve-week plan and its blocks">
   <figcaption>The twelve weeks at a glance</figcaption>
 </figure>
 
 Training doesn't happen in a vacuum, though. Alongside it I set up a nutrition plan: a balanced diet with calories kept under control wherever possible.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/nutrition-plan.png" alt="Overview of the nutrition goals">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/nutrition-plan.webp" width="2000" height="706" alt="Overview of the nutrition goals">
   <figcaption>The overall nutrition plan</figcaption>
 </figure>
 
@@ -97,7 +97,7 @@ Every Saturday, a scheduled task runs the skill. It looks at the week's workouts
 Then I found the missing piece: Hevy has an API to read and edit workout routines, and on top of that, an **MCP server**, which is a standard way to let Claude use an external app. That was exactly what I needed. I connected it, and suddenly the scheduled run wasn't just writing a report: it was updating my routines in Hevy directly. On Monday morning I'd open the app at the gym and find next week's weights already there.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/weekly-loop.png" alt="Diagram of the weekly coaching loop">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/weekly-loop.webp" width="2000" height="1027" alt="Diagram of the weekly coaching loop">
   <figcaption>The weekly loop: I train and log, the coach reads, decides, writes back and reports</figcaption>
 </figure>
 
@@ -116,7 +116,7 @@ Nutrition lives in a second skill, which knows my meal plan. The coach decides *
 I was super curious to see it in action. The first week went by: I logged my workouts, tried to eat according to the plan, and on Saturday afternoon the first scheduled report landed in my inbox. So cool!
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/report.png" alt="One of the weekly coach reports">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/report.webp" width="1960" height="894" alt="One of the weekly coach reports">
   <figcaption>One of the Saturday reports. It doesn't sugarcoat much</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ So I kept going, week after week. At the beginning it was hard, obviously.
 I had to adapt my diet, and the way I cooked: where possible, I'd make my packed lunch from part of the previous night's dinner, to save time. I almost always went to the gym in the morning, to avoid the crowds and actually get the machines I needed. The side effect surprised me: **I had much more energy for the rest of the day**. And last but not least, the Sunday run. I never skipped it, even in terrible weather. When it was really impossible, I moved it to the treadmill.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/me-training.jpg" alt="A moment from the twelve weeks">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/me-training.webp" width="1566" height="1302" alt="A moment from the twelve weeks">
   <figcaption>Me training. Let's wake up at 6 to go to the gym, what could go wrong</figcaption>
 </figure>
 
@@ -148,17 +148,17 @@ When you're done, you get the shopping list, grouped by supermarket section, wit
 It's a single HTML file, installable as a PWA, and everything stays in your browser.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-configurator.png" alt="The configurator in Comepaolo Mealprep">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-configurator.webp" width="2000" height="1211" alt="The configurator in Comepaolo Mealprep">
   <figcaption>Configuration parameters in Comepaolo Mealprep</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-board.png" alt="The weekly board in Comepaolo Mealprep">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-board.webp" width="2000" height="944" alt="The weekly board in Comepaolo Mealprep">
   <figcaption>The weekly board in Comepaolo Mealprep</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-list.png" alt="The generated shopping list">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/mealprep-list.webp" width="2000" height="929" alt="The generated shopping list">
   <figcaption>And the shopping list it spits out</figcaption>
 </figure>
 
@@ -179,17 +179,17 @@ I improved it bit by bit, based on what I wanted to see. It shows:
 It also has a "time machine" that shows the dashboard exactly as it looked at the end of any week. Now that the cycle is over, it opens on the whole story: headline numbers, lift gains, the three blocks as chapters, and the coach's final report.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-dashboard.png" alt="The Comepaolo Trainer dashboard overview">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-dashboard.webp" width="2000" height="1058" alt="The Comepaolo Trainer dashboard overview">
   <figcaption>Comepaolo Trainer, overview</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-workouts.png" alt="Planned vs actual lift progression">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-workouts.webp" width="2000" height="1083" alt="Planned vs actual lift progression">
   <figcaption>Comepaolo Trainer, lifts: planned vs actual</figcaption>
 </figure>
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-weight.png" alt="Planned vs actual weight">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/comepaolo-trainer-weight.webp" width="2000" height="1005" alt="Planned vs actual weight">
   <figcaption>Comepaolo Trainer, weight: planned vs actual</figcaption>
 </figure>
 
@@ -204,7 +204,7 @@ Week 12 was the taper: lighter loads and less volume, so I'd arrive fresh. The "
 I go out all bundled up and spend my hour running along the Martesana in the autumn cold. I push the pace as much as I can and accelerate wherever possible, up to my limit. As I always say, I'm not a runner, and there's a line I shouldn't cross.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/strava1.png" alt="Strava summary of the final 10k">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-11-29-autumn-workout-plan/strava1.webp" width="1080" height="1186" alt="Strava summary of the final 10k">
   <figcaption>The final exam, as Strava saw it</figcaption>
 </figure>
 

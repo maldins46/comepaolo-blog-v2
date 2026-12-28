@@ -3,7 +3,7 @@ title: "Visualizing the Pandemic: The Story Behind CovidAnalysis"
 date: 2025-08-30
 excerpt: "In November 2020, I started the CovidAnalysis Project, a not-so-original name for a small GitHub repository where I experimented with visualizing the data published by the Protezione Civile."
 tags: [projects, angular, python]
-image: /assets/article_images/2025-08-30-covidanalysis/cover-image.png
+image: /assets/article_images/2025-08-30-covidanalysis/cover-image.jpg
 ---
 
 The **Covid pandemic** was one of the strangest periods of our lives.
@@ -17,7 +17,7 @@ In the middle of this, I was in my final year of university. The pandemic hit It
 But after the first shock, something unique happened in Italy—something that, as far as I know, very few countries attempted. COVID-related data—numbers of infections, hospitalizations, deaths, and later vaccinations—were made **publicly available as open data**. Updated daily, they were shared on a [dedicated GitHub repository](https://github.com/pcm-dpc/COVID-19). To me, this was remarkable: a real act of transparency and, in a way, efficiency from our *Protezione Civile*. It's not common for governments to publish this kind of information in such a structured and accessible way.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/pcm-home.png" alt="The COVID-19 Repository from the Protezione Civile">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/pcm-home.webp" width="2000" height="1075" alt="The COVID-19 Repository from the Protezione Civile">
   <figcaption>The COVID-19 Repository from the Protezione Civile</figcaption>
 </figure>
 
@@ -30,7 +30,7 @@ It was in the autumn of 2020 that I stumbled upon this repository. By then, the 
 In November 2020, I started the **[CovidAnalysis Project](https://github.com/maldins46/CovidAnalysis)**, a not-so-original name for a small GitHub repository where I experimented with visualizing the data published by the *Protezione Civile*.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/repo-home.png" alt="The CovidAnalysis Project on GitHub">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/repo-home.webp" width="2000" height="1075" alt="The CovidAnalysis Project on GitHub">
   <figcaption>The CovidAnalysis Project on GitHub</figcaption>
 </figure>
 
@@ -39,14 +39,14 @@ The repository looked very different in its early days compared to what you can 
 I began with the basics: the number of deaths and infections, both as weekly incidence and absolute values. I was particularly interested in the data from my own region, *Le Marche*, since local information wasn't always easy to find in national news.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/chart-marche-parameters.png" alt="Example of the first basic charts">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/chart-marche-parameters.webp" width="1683" height="1355" alt="Example of the first basic charts">
   <figcaption>Example of the first basic charts.</figcaption>
 </figure>
 
 As I got more comfortable, I started experimenting with more advanced analysis. I built geographical maps showing data per region and province, calculated derivatives to track daily increases or decreases, and even tried to estimate the infamous [RT and R0 indexes](https://tg24.sky.it/salute-e-benessere/approfondimenti/indice-rt) per region—later adding vaccination data as well.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/chart-increment-provinces.jpg" alt="Example of geomap chart">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/chart-increment-provinces.webp" width="1475" height="2000" alt="Example of geomap chart">
   <figcaption>Example of geomap chart.</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ The first step was **automation**. I set up a GitHub Action with a cron job. Eve
 The second step was **exposing the data**. I decided to build a small Angular Progressive Web App (PWA) to display all the charts my scripts generated daily.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/covidanalysis-home.png" alt="PC screenshot">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/covidanalysis-home.webp" width="2000" height="1075" alt="PC screenshot">
   <figcaption>How CovidAnalysis appears from PC</figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ In less than a week, I had [the first version up and running](https://maldins46.
 Over time, the website became more than just a data portal—it turned into a playground for experimenting with style and features. I started treating it as a design exercise, trying out **Angular's Material UI** and fine-tuning the details of the interface.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/phone-screens.png" alt="Phone screenshots">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/phone-screens.webp" width="1570" height="647" alt="Phone screenshots">
   <figcaption>How CovidAnalysis appears from mobile</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ On the design side, I couldn't resist adding a **dark mode**, along with an auto
 But the feature I'm most proud of was the **notification system**. I experimented with push notifications: whenever new daily data was processed, users would receive a notification. To achieve this, I combined service workers with a minimal backend deployed on Heroku.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/covidanalysis-architecture.png" alt="CovidAnalysis high level architecture">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-30-covidanalysis/covidanalysis-architecture.webp" width="2000" height="913" alt="CovidAnalysis high level architecture">
   <figcaption>CovidAnalysis high level architecture</figcaption>
 </figure>
 

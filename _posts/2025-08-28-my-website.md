@@ -3,7 +3,7 @@ title: "The Comepaolo Blog: How I built my personal website"
 date: 2025-08-28
 excerpt: "How has this website been built? If you work in software and you're wandering around my blog, maybe this is the first question that comes to mind."
 tags: [projects, jekyll, ruby]
-image: /assets/article_images/2025-08-28-my-website/cover-image.png
+image: /assets/article_images/2025-08-28-my-website/cover-image.jpg
 ---
 
 How has this website been built?
@@ -14,7 +14,7 @@ Is the blog powered by a CMS? Is it just a static website, an Angular PWA? Could
 If you've ever thought about that, you're in the right place. Let's start from the beginning.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/cover-image.png" alt="Meme post">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/cover-image.jpg" width="2000" height="1332" alt="Meme post">
   <figcaption>Please appreciate my meme talent, thank you</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ My first idea was to **turn it into an online CV**. I wanted a place to showcase
 The first template I used was [Photon](https://html5up.net/photon), a versatile personal template. Then I tried [Miniport](https://html5up.net/miniport), which was a bit more CV-oriented, and finally settled on [Strata](https://html5up.net/strata).
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/strata-theme.png" alt="The Strata Website">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/strata-theme.webp" width="2000" height="1079" alt="The Strata Website">
   <figcaption>The first version of the website, created with Strata.</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ That's how I found **[Grav](https://getgrav.org)**, a simple file-based CMS that
 I switched to Grav with a CV-themed skeleton called [Hola](https://github.com/devlom/grav-skeleton-hola), which I heavily customized for my needs. This version of the website lasted for years. It was flexible, easy to use, and very low-maintenance. Adding a new project, education, or work experience was as simple as editing a post and uploading a few photos — Grav handled the rest.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/hola-theme.jpg" alt="The Hola Website">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/hola-theme.webp" width="1009" height="1009" alt="The Hola Website">
   <figcaption>A snapshot from the original Grav Hola Template. For a long time, my website was a copycat of this one.</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ The first version of the blog used, once again, a Grav theme: [Mediator](https:/
 I created the initial content, set up the skeleton of the site, and added a few customizations. I even [contributed to the open source project of the theme](https://github.com/getgrav/grav-theme-mediator/pull/25) with some optimizations.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/mediator-blog.png" alt="The Mediator-themed Website">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/mediator-blog.webp" width="2000" height="1079" alt="The Mediator-themed Website">
   <figcaption>The actual bloggish-style of the website, based on the Mediator theme</figcaption>
 </figure>
 
@@ -104,7 +104,7 @@ While digging around, I discovered that the Mediator theme for Grav was actually
 The current version of my website lives inside the **[comepaolo-blog project](https://github.com/maldins46/comepaolo-blog)**, which started as a fork of the [Mediator Jekyll theme](https://github.com/dirkfabisch/mediator) originally created by [dirkfabisch](https://github.com/dirkfabisch/). Mediator was designed as a clean, Medium-inspired theme, and it gave me a solid and elegant foundation to build upon.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/comepaolo-blog-github.png" alt="The Comepaolo Blog Project">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-28-my-website/comepaolo-blog-github.webp" width="2000" height="1075" alt="The Comepaolo Blog Project">
   <figcaption>The actual comepaolo-blog project on GitHub.</figcaption>
 </figure>
 

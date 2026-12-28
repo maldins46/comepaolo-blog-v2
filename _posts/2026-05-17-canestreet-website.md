@@ -2,7 +2,7 @@
 title: "The Canestreet Website: From a Simple Showcase to the Tournament's Core ERP"
 date: 2026-05-17
 excerpt: "Canestreet's website is more than just a site; it's a full ERP tailored to our needs. And the story of how it spun off is definitely worth telling."
-tags: [projects, basket, react, vercel]
+tags: [projects, basketball, react, vercel]
 image: /assets/article_images/2026-05-07-canestreet-website/cover-image.jpg
 ---
 
@@ -25,7 +25,7 @@ In those early days, we didn't need much technology. Word of mouth was our prima
 To give the event a slight digital footprint, we created [an Instagram page](https://www.instagram.com/canestreet3x3). It was mostly fueled by memes, funny team descriptions, event announcements, and stories updating the match results. It was the perfect, low-friction hotspot to keep players engaged.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/early-instagram-post.png" alt="Instagram post from the early days">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/early-instagram-post.webp" width="881" height="878" alt="Instagram post from the early days">
   <figcaption>One of the Instagram Posts from the early days. What a simpatico umorista I was</figcaption>
 </figure>
 
@@ -34,7 +34,7 @@ We kept replicating the model year after year, even when we upgraded to a much l
 On the organizational side, however, we needed a bit more structure to track rounds, points, and final brackets. Pen and paper quickly became a nightmare for a tournament with more than 50 players. Our grand upgrade? **A massive web of Google Sheets**. At the time, it was a medium perfectly tailored to the size of our needs. But as the tournament continued to balloon, we began craving something that felt a bit more professional.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/standing-gsheet.png" alt="The Google Sheet we used in the first editions">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/standing-gsheet.webp" width="2000" height="1077" alt="The Google Sheet we used in the first editions">
   <figcaption>The Google Sheet we used in the first editions. The whole tournament was based on that.</figcaption>
 </figure>
 
@@ -47,7 +47,7 @@ We managed to run the tournament for three consecutive years before Covid brough
 That lockdown boredom was the exact cradle where **the first version of the Canestreet website was born**.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/old-website.png" alt="Homepage of the old website. Slay">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/old-website.webp" width="2000" height="1078" alt="Homepage of the old website. Slay">
   <figcaption>Homepage of the old website. Slay</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ Following the breadcrumbs of convenience led me straight to a precise technology
 Yes, I’m talking about **WordPress**.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/wordpress-scientist.png" alt="That's how I'm imaging me while working on a Wordpress projects (credits: Nano Banana)">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/wordpress-scientist.webp" width="1024" height="1024" alt="That's how I'm imaging me while working on a Wordpress projects (credits: Nano Banana)">
   <figcaption>That's how I imagine me working on a Wordpress project (credits: Nano Banana)</figcaption>
 </figure>
 
@@ -108,7 +108,7 @@ Over the previous several months, generative AI tools designed specifically for 
 These tools successfully took over the heavy lifting of concrete syntax and boilerplate implementation, freeing us up to focus on high-level architecture, system design, and product specifications. I was fortunate enough to be working at a company that actively encourages using tools like **Claude Code**, even subsidizing licenses for our personal development. It’s a massive win-win: continuous self-training for the employees, and unlimited building potential for the engineers.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/walk-with-copilot.png" alt="She just wanted an ice cream">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/walk-with-copilot.webp" width="793" height="489" alt="She just wanted an ice cream">
   <figcaption>She just wanted an ice cream</figcaption>
 </figure>
 
@@ -129,7 +129,7 @@ I brainstormed architectures, aiming for modern tech stack performance while kee
 I had a functional, bare-bones prototype running in less than an afternoon. I was completely stunned. In just a few hours, I managed to build the core repository skeleton alongside clean, responsive designs for the home, about, contact, and rules sections.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/website-pc.png" alt="Homepage of the old new website">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/website-pc.webp" width="2000" height="1234" alt="Homepage of the old new website">
   <figcaption>Homepage of the new website. Type shit</figcaption>
 </figure>
 
@@ -143,7 +143,7 @@ Built entirely around the real pain points we gathered over seven years of runni
 * **Three-Point Contest Module**: A streamlined micro-dashboard to register players for our annual shootout, input their scores live, and broadcast a real-time leaderboard to the crowd.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/mobile-screens.jpg" alt="Some screenshots from the mobile version of the website">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/mobile-screens.webp" width="1640" height="924" alt="Some screenshots from the mobile version of the website">
   <figcaption>Some screenshots from the mobile version of the website. Fully responsive, 100% compatible with every device.</figcaption>
 </figure>
 
@@ -162,6 +162,6 @@ Let's remember that we are engineers at the end of the day. **We are responsible
 Do you know what's the best part of thiw project? **The entire Canestreet platform is completely open-source and [available on my GitHub](https://github.com/maldins46/CanestreetWebsite)**! The tournament is my hobby, and this code is simply the engineering cherry on top. If you run a local sports tournament and want a tailored, automated management system to make your event shine, feel free to clone the repository. Just remember to give credit to your favourite developer from Jesi 🥰
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/canestreet-github.png" alt="The Canestreet Website Project on GitHub">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-05-07-canestreet-website/canestreet-github.webp" width="2000" height="1105" alt="The Canestreet Website Project on GitHub">
   <figcaption>The Canestreet Website Project on GitHub</figcaption>
 </figure>

@@ -18,7 +18,7 @@ Spring 2026, the second one; in a brainstorming session, my manager suggested CQ
 The same words, for two problems that had nothing to do with each other; that was enough to send me reading properly. So take my hand, and let's walk through that journey together.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/get-deep.jpg" alt="Let's get deep on this together :)">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/get-deep.webp" width="656" height="514" alt="Let's get deep on this together :)">
   <figcaption>Let's get deep on this together :)</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ It's worth being precise about what we're comparing against, because it's tempti
 - Writes **mutate state in place**. You update a row, the old value is gone.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/01-layered.png" alt="The classic layered stack: client, endpoint, business service, DAO and database, each layer holding its own shape of the same Order">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/01-layered.webp" width="2000" height="355" alt="The classic layered stack: client, endpoint, business service, DAO and database, each layer holding its own shape of the same Order">
   <figcaption>One path, and the same Order re-shaped four times along it</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ So, what should we do when these cracks start to look more like reefs?
 Let's start with the definition. CQRS is an architectural pattern, and stands for Command Query Responsibility Segregation. **Commands** are write operations, **queries** are read operations, and the claim is simply that the two don't have to share a model. The idea behind the pattern is simple: one code path handles writes, shaped around the business rules it has to enforce. Another handles reads, shaped around the questions the UI actually asks. They can share a database. They just stop sharing a *model*.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/02-cqrs.png" alt="Plain CQRS: an order command service with a rich write model and an order query service with a flat read model, both against the same database">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/02-cqrs.webp" width="1264" height="1136" alt="Plain CQRS: an order command service with a rich write model and an order query service with a flat read model, both against the same database">
   <figcaption>The split is in the code, not in the infrastructure</figcaption>
 </figure>
 
@@ -99,7 +99,7 @@ Two rules come with that definition. An **event is something that happened, neve
 There aren't many moving parts: the **application** produces events, an **event queue** (usually represented by a message broker) carries them, **event handlers** react to them, doing the actual business logic, and the **event store** keeps them durably. The ordered sequence flowing through all of it is the **event stream**.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/03-event-sourcing.png" alt="Event sourcing building blocks: the application, an event queue carrying the order events, event handlers, and the append-only event store">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/03-event-sourcing.webp" width="1748" height="1036" alt="Event sourcing building blocks: the application, an event queue carrying the order events, event handlers, and the append-only event store">
   <figcaption>The application appends facts, handlers react, the store keeps everything forever</figcaption>
 </figure>
 
@@ -114,7 +114,7 @@ So the solution here is to build the answer in advance. An event handler subscri
 And that is CQRS, reached by necessity rather than by choice. Once your source of truth is an event stream, a separate read model isn't an option you evaluate, it's the only way to serve a query at all. This is why the two are almost always taught as one thing: the expensive pattern cannot work without the cheap one, so anybody explaining event sourcing has to explain CQRS on the way. What gets lost is that the reverse isn't true.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/04-es-cqrs.png" alt="Event-sourced CQRS: the order command service publishes to an event queue, which feeds the append-only event store and a projection handler, and the handler projects the stream into read models the order query service reads">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/04-es-cqrs.webp" width="1428" height="1728" alt="Event-sourced CQRS: the order command service publishes to an event queue, which feeds the append-only event store and a projection handler, and the handler projects the stream into read models the order query service reads">
   <figcaption>The same split as before, with considerably more machinery</figcaption>
 </figure>
 
@@ -146,7 +146,7 @@ Underneath, the incoming request becomes an explicit **command** object, somethi
 
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/07-async-request-reply.png" alt="Asynchronous Request-Reply: the client posts an order, the API persists a PENDING job and answers 202 with a jobId, a worker claims and creates the order, and the client polls a status endpoint that eventually answers 302 with the order url">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/07-async-request-reply.webp" width="1314" height="1394" alt="Asynchronous Request-Reply: the client posts an order, the API persists a PENDING job and answers 202 with a jobId, a worker claims and creates the order, and the client polls a status endpoint that eventually answers 302 with the order url">
   <figcaption>Accept now, execute later, let the client come back for the result</figcaption>
 </figure>
 
@@ -187,7 +187,7 @@ relay process (separate, runs continuously):
 ```
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/05-outbox.png" alt="The transactional outbox: the ORDERS and OUTBOX tables written inside a single database transaction, with a relay reading the outbox and publishing to the broker">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/05-outbox.webp" width="1046" height="1650" alt="The transactional outbox: the ORDERS and OUTBOX tables written inside a single database transaction, with a relay reading the outbox and publishing to the broker">
   <figcaption>Business data and message in one commit, or neither</figcaption>
 </figure>
 
@@ -220,7 +220,7 @@ That same `OrderPlaced` event, published to a shared enterprise broker like Kafk
 None of those services called your API. You didn't call theirs. You don't know they exist, and, this is the important part, you don't have to change your code when a fourth one shows up next quarter. You published a fact, and whoever cares about it, cares.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/06-eda.png" alt="Event-driven architecture: the order service relay publishes OrderPlaced to a Kafka topic, consumed by billing, inventory, shipping and analytics, each with its own database">
+  <img src="{{ site.baseurl }}/assets/article_images/2026-08-21-from-cqrs-to-event-driven-architecture/06-eda.webp" width="1748" height="1118" alt="Event-driven architecture: the order service relay publishes OrderPlaced to a Kafka topic, consumed by billing, inventory, shipping and analytics, each with its own database">
   <figcaption>The outbox pattern, with a wider audience</figcaption>
 </figure>
 

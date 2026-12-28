@@ -3,7 +3,7 @@ title: "MaldiniCV: How I automated my Curriculum Vitae with GitHub Actions"
 date: 2025-08-23
 excerpt: "The history of how I automated the lifecycle of my Curriculum Vitae, making my life a lot easier. And using the loved (hated) LaTeX language."
 tags: [projects, automation, latex, cv]
-image: /assets/article_images/2025-08-23-maldini-cv/cover-image.png
+image: /assets/article_images/2025-08-23-maldini-cv/cover-image.jpg
 ---
 
 Every student coming from a science-related university has, at some point, experimented with writing documents in [LaTeX](https://www.latex-project.org). It's a neat system designed for preparing documents, mostly used for academic purposes (nearly every scientific paper in the world is written in LaTeX), but not limited to that. Unlike tools such as Word, LaTeX is a _document preparation system_. It separates the content of the document from its presentation (the template), and makes it easy to represent complex elements like mathematical formulas in a textual way.
@@ -15,7 +15,7 @@ I first discovered LaTeX at university, and I kept using it well beyond that con
 But writing it — whether in Overleaf or locally — soon revealed a bigger problem: **versioning**. Maintaining my CV wasn't as simple as I'd hoped. Every update meant opening my editor, re-compiling the `.tex` file, exporting the PDF, and making sure I didn't overwrite the wrong version. Over time, I ended up with a folder full of files named things like `CV-final-v2.pdf`, `CV-updated.pdf`, and of course, the infamous `CV-really-final.pdf`.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/versioning-hell.png" alt="The versioning hell">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/versioning-hell.webp" width="1398" height="416" alt="The versioning hell">
   <figcaption>The versioning hell without a versioning system. This could escalate very quickly, trust me.</figcaption>
 </figure>
 
@@ -30,7 +30,7 @@ I spend my days working with version control, automation, and CI/CD pipelines. S
 That's how [MaldiniCV](https://github.com/maldins46/MaldiniCV) was born.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/maldini-cv-github.png" alt="Github Project">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/maldini-cv-github.webp" width="2000" height="1075" alt="Github Project">
   <figcaption>MaldiniCV project on GitHub.</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ git push origin v1.2.0
 That tag is the trigger. GitHub Actions wakes up, installs a LaTeX environment, compiles my CV into a PDF, and creates a brand-new release in the repository. Within a minute or two, the final document is available to download straight from the Releases page.
 
 <figure>
-  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/maldini-cv-releases.png" alt="Releases page">
+  <img src="{{ site.baseurl }}/assets/article_images/2025-08-23-maldini-cv/maldini-cv-releases.webp" width="2000" height="792" alt="Releases page">
   <figcaption>Releases screen of the project, with the version v1.0.0</figcaption>
 </figure>
 
