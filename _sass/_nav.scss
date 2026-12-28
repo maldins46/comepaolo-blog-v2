@@ -186,6 +186,9 @@
   display: none;
 }
 
+// Two glyphs in one icon, so it needs a little more room
+.theme-toggle .icon-system { width: 20px; height: 20px; }
+
 // Default: show current mode icon
 .theme-toggle[data-mode="light"] .icon-sun { display: block; }
 .theme-toggle[data-mode="dark"] .icon-moon { display: block; }
