@@ -413,3 +413,160 @@
     });
   }
 })();
+
+// Easter egg for whoever opens the console: a greeting, plus ls() and cat()
+// to read the blog from there. Both use the pages and sitemap already online.
+(function () {
+  var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  var big = 'font: 700 28px Outfit, sans-serif;';
+  var heading = 'font-weight: 700; font-size: 1.25em; color: ' + accent;
+
+  // The short logo, /cp, in block characters as [slash, letters] rows: narrow
+  // enough not to wrap in a small console
+  // Consoles clip text to its line height: 1.15 is a full block, so rows join up
+  var blocks = 'font: 13px/1.15 Menlo, Consolas, monospace;';
+  var logo = [
+    ['    ██', ''],
+    ['   ██ ', ' ▄█▀▀▀▀ ██▀▀█▄'],
+    ['  ██  ', ' ██     ██  ██'],
+    [' ██   ', ' ▀█▄▄▄▄ ██▄▄█▀'],
+    ['██    ', '        ██']
+  ].reduce(function (parts, row) {
+    return parts.concat([[blocks + 'color: ' + accent, row[0]], [blocks, row[1] + '\n']]);
+  }, []);
+
+  // Prints [style, text] pairs; %s keeps any "%" in the text literal
+  function print(parts) {
+    var args = [''];
+    parts.forEach(function (part) {
+      args[0] += '%c%s';
+      args.push(part[0], part[1]);
+    });
+    console.log.apply(console, args);
+  }
+
+  function say(text) { print([['', text]]); }
+
+  // Text of a node on one line, with link addresses spelled out
+  function inline(node) {
+    var copy = node.cloneNode(true);
+    copy.querySelectorAll('br').forEach(function (br) { br.replaceWith('\u0000'); });
+    copy.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href.charAt(0) === '#') return;
+      var url = new URL(href, window.location.origin).href;
+      var bare = url.replace(/^mailto:/, '').replace(/\/$/, '');
+      if (a.textContent.trim().replace(/\/$/, '') !== bare) a.append(' (' + bare + ')');
+    });
+    return copy.textContent.replace(/\s+/g, ' ').replace(/ ?\u0000 ?/g, '\n').trim();
+  }
+
+  function block(node) {
+    var tag = node.tagName;
+    if (tag === 'HR') return '---';
+    if (tag === 'UL' || tag === 'OL') {
+      return Array.prototype.map.call(node.children, function (li, i) {
+        return (tag === 'OL' ? (i + 1) + '. ' : '- ') + inline(li);
+      }).join('\n');
+    }
+    if (tag === 'TABLE') {
+      return Array.prototype.map.call(node.rows, function (row) {
+        return Array.prototype.map.call(row.cells, inline).join(' | ');
+      }).join('\n');
+    }
+    if (tag === 'BLOCKQUOTE') return '> ' + inline(node);
+    var pre = tag === 'PRE' ? node : node.querySelector('pre');
+    if (pre) return pre.textContent.replace(/\s+$/, '').replace(/^/gm, '    ');
+    var img = tag === 'IMG' ? node : node.querySelector('img');
+    if (img) {
+      var caption = node.querySelector('figcaption');
+      return '[image: ' + (caption ? inline(caption) : img.alt) + ']';
+    }
+    return inline(node);
+  }
+
+  // One log per chapter, so the console doesn't cut long articles
+  function printPage(doc, name) {
+    var content = doc.querySelector('#articleContent, .about-bio, .legal-content');
+    if (!content) {
+      say('cat: ' + name + ': Is a directory. Try ls()');
+      return;
+    }
+    var parts = [[big, doc.querySelector('h1').textContent.trim() + '\n']];
+    Array.prototype.forEach.call(content.children, function (node) {
+      if (/^(SCRIPT|STYLE)$/.test(node.tagName)) return;
+      var text = block(node);
+      if (!text) return;
+      if (node.tagName === 'H2') {
+        print(parts);
+        parts = [];
+      }
+      parts.push([/^H\d$/.test(node.tagName) ? heading : '', text + '\n\n']);
+    });
+    print(parts);
+  }
+
+  // Prints everything readable, after the given parts
+  function printList(command, parts) {
+    fetch('/sitemap.xml').then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.text();
+    }).then(function (xml) {
+      var names = (xml.match(/\/blog\/[^/<]+/g) || []).map(function (path) {
+        return path.replace('/blog/', '');
+      }).reverse();
+      var list = ['home', 'about'].concat(names).join('\n');
+      print(parts.concat([['', list + "\n\nRead one with cat('" + (names[0] || 'about') + "')"]]));
+    }).catch(function () {
+      say(command + ': cannot reach the blog right now');
+    });
+  }
+
+  function printHome() {
+    printList('cat', logo.concat([['', '\n']]));
+  }
+
+  window.ls = function () { printList('ls', []); };
+
+  window.cat = function (name) {
+    if (name === undefined) {
+      if (document.querySelector('.hero')) {
+        printHome();
+        return;
+      }
+      printPage(document, window.location.pathname);
+      return;
+    }
+    var slug = String(name).trim().toLowerCase().replace(/\.md$/, '');
+    if (slug === 'home') {
+      printHome();
+      return;
+    }
+    var missing = 'cat: ' + name + ': No such file or directory. Try ls()';
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      say(missing);
+      return;
+    }
+    fetch(slug === 'about' ? '/about/' : '/blog/' + slug + '/').then(function (res) {
+      if (res.status === 404) {
+        say(missing);
+        return;
+      }
+      if (!res.ok) throw new Error(res.status);
+      return res.text().then(function (html) {
+        printPage(new DOMParser().parseFromString(html, 'text/html'), slug);
+      });
+    }).catch(function () {
+      say('cat: ' + name + ': cannot reach the blog right now');
+    });
+  };
+
+  print(logo.concat([['',
+    '\nOh, a fellow console opener. Nothing to debug here (I hope).\n' +
+    'Source: https://github.com/maldins46/comepaolo-blog-v2\n\n' +
+    'Prefer a terminal? Siccome sono pazzo in culo, you can read the blog from here:\n' +
+    '  ls()          list everything\n' +
+    '  cat()         print this page\n' +
+    "  cat('about')  print another one"
+  ]]));
+})();
