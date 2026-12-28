@@ -81,6 +81,21 @@
   });
 })();
 
+// Homepage nav: show the solid bar and logo once the hero title is out of view
+(function () {
+  var nav = document.getElementById('siteNav');
+  var title = document.querySelector('.hero h1');
+  if (!nav || !title || !nav.classList.contains('nav--home')) return;
+  if (!window.IntersectionObserver) {
+    nav.classList.add('is-scrolled');
+    return;
+  }
+
+  new IntersectionObserver(function (entries) {
+    nav.classList.toggle('is-scrolled', !entries[entries.length - 1].isIntersecting);
+  }, { rootMargin: '-56px 0px 0px 0px' }).observe(title);
+})();
+
 // Article TOC: reveal it once the header has scrolled out of view
 (function () {
   var toc = document.getElementById('articleToc');

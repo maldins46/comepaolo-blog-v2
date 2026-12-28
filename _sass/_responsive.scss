@@ -2,8 +2,9 @@
   .nav-inner { padding: 0 16px; }
   .nav-link { padding: 6px 8px; font-size: 14px; }
   .hero { padding: 40px 0 36px; }
+  .nav--home + .hero { padding-top: 81px; }
   .hero-inner { gap: 20px; padding: 0 16px; }
-  .hero-avatar { width: 56px; height: 56px; }
+  .hero-avatar { width: 72px; height: 72px; }
   .section-header { padding: 36px 16px 12px; }
   .featured { padding: 0 16px; }
   .posts { padding: 0 16px 36px; }

@@ -1,9 +1,9 @@
-<nav class="nav"><div class="nav-inner">
-  <a class="nav-logo" href="{{ site.baseurl }}/"{% if page.url != '/' %} aria-label="Comepaolo, back to home"{% endif %}>
+<nav class="nav{% if page.url == '/' %} nav--home{% endif %}" id="siteNav"><div class="nav-inner">
+  <a class="nav-logo" href="{{ site.baseurl }}/" aria-label="{% if page.url == '/' %}Comepaolo, home{% else %}Comepaolo, back to home{% endif %}">
     {%- if page.url != '/' -%}
-    <svg class="nav-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    <svg class="nav-logo-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>
     {%- endif -%}
-    comepaolo<span>_</span></a>
+    <span class="nav-logo-slash">/</span>comepaolo</a>
   <div class="nav-links">
     <a class="nav-link{% if page.url == '/tags/' %} active{% endif %}" href="{{ site.baseurl }}/tags/">Tags</a>
     <a class="nav-link{% if page.url == '/about/' %} active{% endif %}" href="{{ site.baseurl }}/about/">About</a>

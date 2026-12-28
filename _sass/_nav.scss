@@ -8,6 +8,27 @@
   backdrop-filter: blur(12px);
 }
 
+// Homepage: the bar blends into the hero, which already shows the name.
+// It turns solid, with the logo, once the title scrolls away (see main.js).
+.nav-logo { transition: opacity 0.25s ease, visibility 0.25s, transform 0.25s ease; }
+
+.nav--home:not(.is-scrolled) {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+
+  .nav-logo {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+  }
+
+  .theme-toggle {
+    background: transparent;
+    border-color: var(--hero-control-border);
+  }
+}
+
 .nav-inner {
   max-width: var(--max-width-wide);
   margin: 0 auto;
@@ -19,30 +40,37 @@
 }
 
 .nav-logo {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--text-primary);
-  transition: color var(--transition-theme);
   cursor: pointer;
 
-  span { color: var(--accent); }
-
-  &:hover .nav-back {
-    color: var(--accent);
-    transform: translateX(-3px);
-  }
+  &:hover { color: var(--text-primary); }
+  &:hover .nav-logo-back { transform: translateX(-3px); }
 }
 
-// Back-to-home hint, shown on every page except the homepage
-.nav-back {
-  width: 16px;
-  height: 16px;
-  margin-right: 8px;
-  vertical-align: -2px;
-  color: var(--text-secondary);
-  transition: color 0.2s, transform 0.2s;
+.nav-logo-slash {
+  margin-right: 2px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+// Back-to-home hint, on every page except the homepage
+.nav-logo-back {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  transition: transform 0.2s;
 }
 
 .nav-links {

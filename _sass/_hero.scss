@@ -7,6 +7,12 @@
   transition: border-color var(--transition-theme);
 }
 
+// Slide under the transparent homepage bar (56px + 1px border)
+.nav--home + .hero {
+  margin-top: -57px;
+  padding-top: 113px;
+}
+
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -47,12 +53,12 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
 }
 
 .hero-avatar {
-  width: 72px;
-  height: 72px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   border: 2px solid var(--border);
   object-fit: cover;
@@ -100,7 +106,16 @@
   margin-bottom: 12px;
 }
 
+// Same mark as the nav logo, which is hidden while this title is visible
+.hero-slash {
+  margin-right: 0.06em;
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
 .hero-subtitle {
+  text-wrap: balance;
   font-size: 17px;
   color: var(--text-secondary);
   font-weight: 400;
@@ -111,7 +126,7 @@
 .hero-links {
   margin-top: 24px;
   display: flex;
-  gap: 12px;
+  gap: 8px 18px;
   flex-wrap: wrap;
 }
 
@@ -120,7 +135,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   padding: 5px 0;
   border-bottom: 1px dashed var(--border);

@@ -1,19 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg { fill: #FAFAF9; }
-    .text { fill: #1A1918; }
-    .accent { fill: #2563EB; }
-  </style>
-  <rect class="bg" width="32" height="32" rx="6" ry="6"/>
-  <text
-    font-family="'JetBrains Mono', monospace"
-    font-size="13"
-    font-weight="700"
-    letter-spacing="-0.5"
-    text-anchor="middle"
-    dominant-baseline="central"
-    x="16" y="16"
-  >
-    <tspan class="text">cp</tspan><tspan class="accent">_</tspan>
-  </text>
+  <rect width="32" height="32" rx="6" fill="#FAFAF9"/>
+  <path d="M3.2 22.4 8.3 7.6H11L5.9 22.4z" fill="#0070B8"/>
+  <g fill="none" stroke="#1A1918" stroke-width="1.9">
+    <path d="M18.8 15.9v-.5a2.2 2.2 0 0 0-2.2-2.2h-.6a2.2 2.2 0 0 0-2.2 2.2v1.9a2.2 2.2 0 0 0 2.2 2.2h.6a2.2 2.2 0 0 0 2.2-2.2v-.5"/>
+    <path d="M22.6 12v11.8M22.6 15.4a2.2 2.2 0 0 1 2.2-2.2h.6a2.2 2.2 0 0 1 2.2 2.2v1.9a2.2 2.2 0 0 1-2.2 2.2h-.6a2.2 2.2 0 0 1-2.2-2.2"/>
+  </g>
 </svg>

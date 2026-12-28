@@ -56,6 +56,7 @@ Theme switching is CSS-based: `data-theme="light"` or `data-theme="dark"` attrib
 ### JavaScript (assets/js/main.js)
 - **Theme toggle**: cycles light → dark → system, stored in `localStorage.themePref` (legacy `theme` key is migrated)
 - **System theme listener**: updates theme when the preference is `system` (the default)
+- **Homepage nav**: transparent over the hero, turns solid with the logo once the hero title scrolls away (`.is-scrolled`)
 - **Article TOC**: reveal and active-section highlight
 - **Lightbox**: click or Enter/Space on article images; Escape closes
 - **Share row**: copy link and native share sheet; social links are plain URLs in `_includes/share.html` (no third-party scripts)
