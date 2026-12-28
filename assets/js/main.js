@@ -166,6 +166,9 @@
 
   var lightbox = document.createElement('div');
   lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Image viewer');
   lightbox.innerHTML =
     '<div class="lightbox-stage">' +
       '<img alt="">' +
@@ -186,6 +189,7 @@
   var chapterEl = lightbox.querySelector('.lightbox-chapter');
   var captionEl = lightbox.querySelector('.lightbox-caption');
 
+  var opener = null; // image to give focus back to on close
   var scale = 1;
   var originX = 0;
   var originY = 0;
@@ -236,15 +240,27 @@
     resetZoom(false);
     lightbox.classList.add('visible');
     document.body.style.overflow = 'hidden';
+    opener = img;
+    closeBtn.focus({ preventScroll: true });
   }
 
   function close() {
     lightbox.classList.remove('visible');
     document.body.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
   }
 
   images.forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
     img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      open(img);
+    });
   });
 
   closeBtn.addEventListener('click', close);
@@ -256,6 +272,11 @@
   window.addEventListener('keydown', function (e) {
     if (!lightbox.classList.contains('visible')) return;
     if (e.key === 'Escape') close();
+    // Close is the only control, so keep Tab on it while the dialog is open
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      closeBtn.focus();
+    }
   });
 
   // Double-click / double-tap to toggle zoom, centered on the pointer
@@ -346,10 +367,34 @@
   });
 })();
 
-// Delegated navigation for [data-href] wrappers (post/featured items)
-document.addEventListener('click', function (e) {
-  var item = e.target.closest('[data-href]');
-  if (!item) return;
-  if (e.target.closest('a')) return;
-  window.location.href = item.getAttribute('data-href');
-});
+// Article share row: copy link, plus the device share sheet where available
+(function () {
+  var share = document.getElementById('articleShare');
+  if (!share) return;
+  var url = share.getAttribute('data-url');
+  var title = share.getAttribute('data-title');
+  var copyBtn = share.querySelector('[data-share="copy"]');
+  var nativeBtn = share.querySelector('[data-share="native"]');
+
+  if (navigator.clipboard) {
+    var resetTimer;
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(url).then(function () {
+        copyBtn.textContent = 'Link copied';
+      }, function () {
+        copyBtn.textContent = 'Copy failed';
+      }).then(function () {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);
+      });
+    });
+  }
+
+  if (navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', function () {
+      navigator.share({ title: title, url: url }).catch(function () {}); // dismissed by the user
+    });
+  }
+})();

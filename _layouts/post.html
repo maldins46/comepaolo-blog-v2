@@ -62,5 +62,24 @@ layout: default
 
 {% include toc.html html=content %}
 <div class="article-content{% if has_toc %} has-toc{% endif %}" id="articleContent">
-  {{ content }}
+  {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
 </div>
+
+{% include share.html has_toc=has_toc %}
+
+{% if page.previous or page.next %}
+<nav class="article-nav{% if has_toc %} has-toc{% endif %}" aria-label="More posts">
+  {% if page.previous %}
+  <a class="article-nav-link" href="{{ page.previous.url | prepend: site.baseurl }}" rel="prev">
+    <span class="article-nav-label">&larr; Older</span>
+    <span>{{ page.previous.title }}</span>
+  </a>
+  {% endif %}
+  {% if page.next %}
+  <a class="article-nav-link article-nav-next" href="{{ page.next.url | prepend: site.baseurl }}" rel="next">
+    <span class="article-nav-label">Newer &rarr;</span>
+    <span>{{ page.next.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

@@ -49,6 +49,8 @@ permalink: /tags/
 
 <script>
 (function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function getHash() {
     return window.location.hash.replace(/^#/, '');
   }
@@ -65,7 +67,7 @@ permalink: /tags/
       var nav = document.querySelector('.nav');
       var navHeight = nav ? nav.offsetHeight : 0;
       var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
     }, 50);
   }
 

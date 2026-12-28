@@ -42,6 +42,22 @@
 }
 
 
+// Title link stretched over the whole card; tags stay clickable above it
+.featured-item, .post-item { position: relative; }
+
+.post-link {
+  color: inherit;
+
+  &:hover { color: inherit; }
+  &::after { content: ''; position: absolute; inset: 0; }
+  &:focus-visible { outline: none; }
+  &:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
 .posts {
   max-width: var(--max-width-wide);
   margin: 0 auto;
@@ -110,6 +126,8 @@
 }
 
 a.tag {
+  position: relative;
+  z-index: 1;
   color: var(--tag-text);
   &:hover {
     color: var(--accent);

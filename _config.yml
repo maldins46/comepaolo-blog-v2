@@ -4,12 +4,14 @@ author: "Riccardo Maldini"
 email: riccardo.maldini@gmail.com
 url: "https://riccardomaldini.it"
 baseurl: ""
+default_image: /assets/images/og-default.jpg
 
 permalink: /blog/:title/
 
 plugins:
   - jekyll-paginate
   - jekyll-redirect-from
+  - jekyll-sitemap
 
 paginate: 6
 paginate_path: "/page/:num/"
@@ -23,6 +25,7 @@ defaults:
 
 exclude:
   - prototype.html
+  - Gemfile
   - Gemfile.lock
   - README.md
   - LICENSE

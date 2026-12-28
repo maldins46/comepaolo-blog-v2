@@ -28,6 +28,21 @@
   cursor: pointer;
 
   span { color: var(--accent); }
+
+  &:hover .nav-back {
+    color: var(--accent);
+    transform: translateX(-3px);
+  }
+}
+
+// Back-to-home hint, shown on every page except the homepage
+.nav-back {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  color: var(--text-secondary);
+  transition: color 0.2s, transform 0.2s;
 }
 
 .nav-links {

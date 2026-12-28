@@ -10,7 +10,7 @@ Comepaolo is a personal blog built with **Jekyll** (static site generator) and h
 - Jekyll for static site generation
 - Bundler for Ruby dependency management
 - SASS for styling (modular structure)
-- Vanilla JavaScript (theme toggle, PWA, delegated navigation)
+- Vanilla JavaScript (theme toggle, article TOC, image lightbox)
 - GitHub Pages for hosting (via `github-pages` gem)
 
 ## Development Commands
@@ -54,9 +54,11 @@ After running `bundle exec jekyll serve`, visit `http://localhost:4000` to previ
 Theme switching is CSS-based: `data-theme="light"` or `data-theme="dark"` attribute on `<html>` element.
 
 ### JavaScript (assets/js/main.js)
-- **Theme toggle**: reads/writes `localStorage.theme`, respects system preference as fallback
-- **Delegated navigation**: `[data-href]` elements navigate on click (used for post/featured item cards)
-- **System theme listener**: updates theme if localStorage is unset and system preference changes
+- **Theme toggle**: cycles light → dark → system, stored in `localStorage.themePref` (legacy `theme` key is migrated)
+- **System theme listener**: updates theme when the preference is `system` (the default)
+- **Article TOC**: reveal and active-section highlight
+- **Lightbox**: click or Enter/Space on article images; Escape closes
+- **Share row**: copy link and native share sheet; social links are plain URLs in `_includes/share.html` (no third-party scripts)
 
 ## Content & Posts
 
@@ -95,14 +97,15 @@ Post content in Markdown.
 Key Jekyll plugins:
 - **`jekyll-paginate`** — homepage post pagination
 - **`jekyll-redirect-from`** — legacy URL redirects for legal pages
+- **`jekyll-sitemap`** — generates `sitemap.xml` and `robots.txt`
 
-Excluded from build: `prototype.html`, `Gemfile.lock`, `README.md`, `LICENSE`, `original-website/`
+Excluded from build: `prototype.html`, `Gemfile`, `Gemfile.lock`, `README.md`, `LICENSE`, `original-website/`
 
 ## Theme System
 
 Theme is applied three ways (in order of precedence):
-1. **localStorage** — user's explicit choice (`localStorage.setItem('theme', 'dark')`)
-2. **System preference** — `window.matchMedia('(prefers-color-scheme: dark)')` if no localStorage
+1. **localStorage** — user's explicit choice (`localStorage.themePref`: `light`, `dark` or `system`)
+2. **System preference** — `window.matchMedia('(prefers-color-scheme: dark)')` if the preference is `system` or unset
 3. **Default** — light theme in HTML template
 
 CSS custom properties for colors are defined in `_variables.scss` under `html[data-theme="light"]` and `html[data-theme="dark"]` selectors. All color rules use these variables.
@@ -110,7 +113,7 @@ CSS custom properties for colors are defined in `_variables.scss` under `html[da
 When modifying theme colors:
 - Update `_variables.scss` for both light and dark variants
 - No inline colors; always use CSS variables
-- Theme button tooltip shows next theme ("Light" or "Dark")
+- Theme button tooltip shows next theme ("Light", "Dark" or "System")
 
 ## Common Workflows
 
@@ -189,6 +192,6 @@ chore(deps): update jekyll to 4.2
 
 - **Layouts**: Avoid duplicating logic; use Jekyll `{% if %}` for conditional blocks (e.g., featured image vs. text header in post layout)
 - **SASS**: Keep partials focused (one component per file); use variables for colors/spacing
-- **JavaScript**: Vanilla JS only; no dependencies; use event delegation for dynamic content (see main.js example)
+- **JavaScript**: Vanilla JS only; no dependencies
 - **Posts**: Always include `excerpt` for SEO and post list previews
-- **Images**: Use external URLs for featured images to avoid bloating repo; local images in `assets/article_images/` if needed
+- **Images**: Use external URLs for featured images to avoid bloating repo; local images in `assets/article_images/` if needed. Resize to max 2000px first: WebP for body images (`cwebp -q 82 -resize 2000 0 in.png -o out.webp`), JPEG for covers (used in social previews). Add `width`/`height` to `<img>` tags; lazy loading is added by the post layout

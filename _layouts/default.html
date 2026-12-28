@@ -1,10 +1,24 @@
+{%- if page.url == '/' -%}
+  {%- assign meta_title = site.title | append: ' — ' | append: site.author | append: ', software engineer' -%}
+{%- elsif paginator and paginator.page > 1 -%}
+  {%- assign meta_title = 'Page ' | append: paginator.page | append: ' — ' | append: site.title -%}
+{%- elsif page.title -%}
+  {%- assign meta_title = page.title | append: ' — ' | append: site.title -%}
+{%- else -%}
+  {%- assign meta_title = site.title -%}
+{%- endif -%}
+{%- assign meta_description = page.excerpt | default: site.description | strip_html | strip | truncatewords: 30 | escape_once -%}
+{%- assign meta_image = page.image | default: site.default_image | absolute_url -%}
+{%- assign meta_url = page.url | replace: 'index.html', '' | absolute_url -%}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncatewords: 30 }}{% else %}{{ site.description }}{% endif %}">
+  <title>{{ meta_title | escape_once }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ meta_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -43,17 +57,17 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncatewords: 30 }}{% else %}{{ site.description }}{% endif %}">
-  <meta property="og:url" content="{{ page.url | prepend: site.url }}">
+  <meta property="og:title" content="{{ meta_title | escape_once }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ meta_url }}">
   <meta property="og:site_name" content="{{ site.title }}">
-  {% if page.image %}<meta property="og:image" content="{{ page.image | prepend: site.url }}">{% endif %}
+  <meta property="og:image" content="{{ meta_image }}">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncatewords: 30 }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.image %}<meta name="twitter:image" content="{{ page.image | prepend: site.url }}">{% endif %}
+  <meta name="twitter:title" content="{{ meta_title | escape_once }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ meta_image }}">
 </head>
 <body>
 
