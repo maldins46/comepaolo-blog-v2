@@ -1,7 +1,7 @@
 .article-hero {
   position: relative;
   width: 100%;
-  min-height: 500px;
+  min-height: 557px; // includes the bar, which sits on top of it
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -36,7 +36,7 @@
   z-index: 3;
   max-width: var(--max-width);
   width: 100%;
-  padding: 40px 24px 60px;
+  padding: 121px 24px 60px; // the top clears the bar, for long titles
 }
 
 .article-back-light {

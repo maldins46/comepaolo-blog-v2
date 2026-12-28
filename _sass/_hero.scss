@@ -7,10 +7,11 @@
   transition: border-color var(--transition-theme);
 }
 
-// Slide under the hidden homepage bar (56px + 1px border)
+// Slide under the hidden homepage bar (56px + 1px border). With nothing on
+// top, the content is centered in the photo.
 .nav--home + .hero {
   margin-top: -57px;
-  padding-top: 96px;
+  padding: 80px 0;
 }
 
 .hero-bg {
