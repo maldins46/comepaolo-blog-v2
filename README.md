@@ -1,29 +1,44 @@
-# Comepaolo
+<div align="center">
 
-Personal blog by Riccardo Maldini — built with Jekyll, hosted on GitHub Pages.
+<a href="https://riccardomaldini.it"><img src="assets/favicons/favicon.svg" width="96" height="96" alt="Comepaolo logo"></a>
 
-## Stack
+# /comepaolo
 
-- **Jekyll** — static site generator
-- **GitHub Pages** — hosting (via `github-pages` gem)
-- **jekyll-paginate** — pagination
-- **jekyll-redirect-from** — legacy URL redirects (for Play Store app policy links)
-- **Outfit + JetBrains Mono** — Google Fonts
-- Light/dark theme with `localStorage` persistence
-- RSS feed with latest 10 posts
+Code, thoughts, and tales from Jesi e dintorni.<br>
+The personal blog of Riccardo Maldini.
 
-## Local development
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Friccardomaldini.it&label=riccardomaldini.it&up_message=online&up_color=0070B8&labelColor=1A1918)](https://riccardomaldini.it)
+[![Jekyll](https://img.shields.io/badge/Jekyll-3.10-0070B8?logo=jekyll&logoColor=white&labelColor=1A1918)](https://jekyllrb.com)
+[![License](https://img.shields.io/badge/license-Apache_2.0-0070B8?labelColor=1A1918)](LICENSE)
+
+[Read the blog](https://riccardomaldini.it) · [About](https://riccardomaldini.it/about/) · [RSS](https://riccardomaldini.it/feed.xml)
+
+</div>
+
+---
+
+## About the project
+
+A small, calm blog. Static pages built with Jekyll, hosted on GitHub Pages, with plain SCSS and vanilla JavaScript.
+
+- Light, dark and system themes
+- Table of contents and image viewer with zoom in articles
+- Tags, RSS feed, sitemap and social previews
+- Installable as an app
+- No analytics, no JavaScript dependencies
+
+## Run it locally
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-Then visit `http://localhost:4000`.
+Then open `http://localhost:4000`.
 
-## Writing a post
+## Write a post
 
-Create a file in `_posts/` following the naming convention `YYYY-MM-DD-slug.md`:
+Create `_posts/YYYY-MM-DD-slug.md`:
 
 ```markdown
 ---
@@ -31,48 +46,37 @@ title: "Post title"
 date: 2026-01-01
 excerpt: "One or two sentences shown in the post list."
 tags: [tag1, tag2]
-image: https://... # optional cover image URL
-featured: true     # optional — pins post to the Featured section
+image: /assets/article_images/YYYY-MM-DD-slug/cover-image.jpg # optional cover
+featured: true # optional, pins the post to the homepage
 ---
 
 Post content in Markdown.
 ```
 
-## Features
+Resize images to 2000px at most before adding them: JPEG for covers, WebP for everything else.
 
-- **Featured posts** — mark posts with `featured: true` to pin to homepage
-- **RSS feed** — `/feed.xml` with latest 10 posts
-- **Legal pages** — `/legal/*` with legacy URL redirects for app privacy policies
-- **About page** — `/about/` with bio and social links
-- **Hero social links** — GitHub, LinkedIn, Email, and CV download (latest MaldiniCV release)
-
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
-_layouts/       # default, post, page, legal
-_includes/      # nav, hero, footer
-_sass/          # SCSS partials (variables, components, legal)
+_posts/           # articles
+_layouts/         # default, post, page, legal
+_includes/        # nav, hero, footer, table of contents, share row
+_sass/            # one partial per component, colors in _variables.scss
 assets/
-  css/main.scss # imports all partials
-  js/main.js    # theme toggle + persist preference
-  images/       # static images
-  favicons/     # favicon set
-  article_images/ # per-post cover images
-_posts/         # blog posts (8 sample posts included)
-legal/          # legal pages (privacy policies, terms)
-about.md        # about page
-index.html      # homepage with hero + post list + pagination
-feed.xml        # RSS feed
-_config.yml
+  css/main.scss   # imports all partials
+  js/main.js      # theme, homepage nav, table of contents, image viewer, sharing
+  favicons/       # logo and app icons
+  images/         # site images
+  article_images/ # images, one folder per post
+legal/            # privacy policies and terms of my apps
 ```
 
-## Legal & Privacy
+</details>
 
-This site includes privacy policies and terms for multiple apps:
-- BetAssist (Android app)
-- Iello (educational app)
-- MotoAssist (racing stats app)
-- Solaria (astronomy app)
-- Website privacy policy (GDPR-compliant)
+<details>
+<summary><b>Legal pages</b></summary>
 
-Legal pages at `/legal/*` have permanent URLs and legacy redirects (e.g. `/betAssistPrivacyPolicy` → `/legal/betassist-privacy-policy`) to support existing app links on the Play Store.
+`/legal/*` hosts the privacy policies and terms of this site and of my apps: BetAssist, Iello, MotoAssist and Solaria. The Play Store links to these URLs, so they must not change. Older addresses redirect to the current ones.
+
+</details>
