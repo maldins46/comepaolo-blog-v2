@@ -1,6 +1,7 @@
 (function () {
   var html = document.documentElement;
-  var btn = document.getElementById('themeBtn');
+  // One in the nav, plus one in the homepage hero
+  var btns = document.querySelectorAll('.theme-toggle');
 
   // Returns the stored user preference: 'light' | 'dark' | 'system'
   // Migrates any legacy 'theme' key on first run.
@@ -35,15 +36,17 @@
     return 'light';
   }
 
-  function updateButton(pref) {
+  function updateButtons(pref) {
     var next = getNextPref(pref);
-    btn.setAttribute('data-mode', pref);
-    btn.setAttribute('data-tooltip', next.charAt(0).toUpperCase() + next.slice(1));
+    btns.forEach(function (btn) {
+      btn.setAttribute('data-mode', pref);
+      btn.setAttribute('data-tooltip', next.charAt(0).toUpperCase() + next.slice(1));
+    });
   }
 
   function applyTheme(pref) {
     html.setAttribute('data-theme', resolveApplied(pref));
-    updateButton(pref);
+    updateButtons(pref);
   }
 
   function showFeedback(pref) {
@@ -62,15 +65,17 @@
   applyTheme(getPref());
 
   // Cycle on click: persist new pref, apply, show feedback
-  btn.addEventListener('click', function () {
-    var next = getNextPref(getPref());
-    setPref(next);
-    applyTheme(next);
-    showFeedback(next);
-    // Suppress hover icon swap briefly so sticky-hover on touch doesn't
-    // show the wrong icon after the theme changes
-    btn.classList.add('no-hover');
-    setTimeout(function () { btn.classList.remove('no-hover'); }, 500);
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = getNextPref(getPref());
+      setPref(next);
+      applyTheme(next);
+      showFeedback(next);
+      // Suppress hover icon swap briefly so sticky-hover on touch doesn't
+      // show the wrong icon after the theme changes
+      btn.classList.add('no-hover');
+      setTimeout(function () { btn.classList.remove('no-hover'); }, 500);
+    });
   });
 
   // Re-apply when system theme changes, but only if user is on 'system' pref
@@ -81,7 +86,7 @@
   });
 })();
 
-// Homepage nav: show the solid bar and logo once the hero title is out of view
+// Homepage nav: show the bar once the hero title is out of view
 (function () {
   var nav = document.getElementById('siteNav');
   var title = document.querySelector('.hero h1');
@@ -94,6 +99,23 @@
   new IntersectionObserver(function (entries) {
     nav.classList.toggle('is-scrolled', !entries[entries.length - 1].isIntersecting);
   }, { rootMargin: '-56px 0px 0px 0px' }).observe(title);
+})();
+
+// Article nav: turn solid as soon as the title reaches the bar
+(function () {
+  var nav = document.getElementById('siteNav');
+  var title = document.querySelector('.article-hero h1');
+  if (!nav || !title || !nav.classList.contains('nav--cover')) return;
+  if (!window.IntersectionObserver) {
+    nav.classList.add('is-scrolled');
+    return;
+  }
+
+  // The large bottom margin counts a title below the fold as visible
+  new IntersectionObserver(function (entries) {
+    var entry = entries[entries.length - 1];
+    nav.classList.toggle('is-scrolled', entry.boundingClientRect.top < 56);
+  }, { rootMargin: '-56px 0px 9999px 0px', threshold: [0, 1] }).observe(title);
 })();
 
 // Article TOC: reveal it once the header has scrolled out of view
@@ -390,18 +412,19 @@
   var title = share.getAttribute('data-title');
   var copyBtn = share.querySelector('[data-share="copy"]');
   var nativeBtn = share.querySelector('[data-share="native"]');
+  var label = share.querySelector('.article-share-label');
 
   if (navigator.clipboard) {
     var resetTimer;
     copyBtn.hidden = false;
     copyBtn.addEventListener('click', function () {
       navigator.clipboard.writeText(url).then(function () {
-        copyBtn.textContent = 'Link copied';
+        label.textContent = 'Link copied';
       }, function () {
-        copyBtn.textContent = 'Copy failed';
+        label.textContent = 'Copy failed';
       }).then(function () {
         clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 2000);
+        resetTimer = setTimeout(function () { label.textContent = 'Share'; }, 2000);
       });
     });
   }

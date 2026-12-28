@@ -23,7 +23,10 @@
 .article-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5));
+  // The first layer darkens the top edge, to keep the bar readable on bright photos
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 120px),
+    linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5));
   backdrop-filter: blur(0px);
   z-index: 2;
 }
@@ -315,31 +318,58 @@
 
 .article-share {
   max-width: var(--max-width);
-  margin: 0 auto 48px;
+  margin: 0 auto 40px;
   padding: 0 24px;
+}
+
+// Lines set the row apart from the article above and the prev/next links below
+.article-share-inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 
   a, button {
-    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     color: var(--text-secondary);
     background: none;
     border: none;
-    padding: 4px 0;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: color 0.2s;
+    transition: color 0.2s, background 0.2s;
 
-    &:hover { color: var(--accent); }
+    &:hover {
+      color: var(--accent);
+      background: var(--accent-subtle);
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   [hidden] { display: none; }
 }
 
-.article-share-label { color: var(--text-tertiary); }
+.article-share-label {
+  margin-right: auto; // pushes the icons to the right
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
 
 .article-nav {
   max-width: var(--max-width);

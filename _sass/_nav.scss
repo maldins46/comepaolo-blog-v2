@@ -8,24 +8,53 @@
   backdrop-filter: blur(12px);
 }
 
-// Homepage: the bar blends into the hero, which already shows the name.
-// It turns solid, with the logo, once the title scrolls away (see main.js).
-.nav-logo { transition: opacity 0.25s ease, visibility 0.25s, transform 0.25s ease; }
+// Homepage: no bar over the hero, which has the name, About and theme button.
+// It appears once the title scrolls away (see main.js).
+.nav--home .nav-inner { transition: opacity 0.25s ease, visibility 0.25s, transform 0.25s ease; }
 
 .nav--home:not(.is-scrolled) {
   background: transparent;
   border-color: transparent;
   backdrop-filter: none;
 
-  .nav-logo {
+  pointer-events: none;
+
+  .nav-inner {
     opacity: 0;
     visibility: hidden;
     transform: translateY(6px);
   }
+}
+
+// Articles with a cover: the bar sits on the photo, in white. The logo stays,
+// as it is the way back home. Turns solid when the title reaches it.
+.nav--cover + .article-hero { margin-top: -57px; } // bar height plus its border
+
+.nav--cover:not(.is-scrolled) {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+
+  .nav-logo,
+  .nav-logo:hover { color: white; }
+  .nav-logo-slash { color: #4DB5F0; } // the dark theme accent, in both themes
+  .nav-logo-back { stroke: #4DB5F0; }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+
+    &:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
 
   .theme-toggle {
     background: transparent;
-    border-color: var(--hero-control-border);
+    border-color: rgba(255, 255, 255, 0.4);
+
+    &:hover { border-color: white; }
+    > svg { color: white; }
   }
 }
 

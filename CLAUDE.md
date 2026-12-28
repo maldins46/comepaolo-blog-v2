@@ -37,7 +37,8 @@ After running `bundle exec jekyll serve`, visit `http://localhost:4000` to previ
 - **`_layouts/legal.html`** — legal pages (privacy policies, terms)
 
 ### Key components
-- **`_includes/nav.html`** — navigation with theme toggle button (`#themeBtn`)
+- **`_includes/nav.html`** — navigation bar (logo, About, theme toggle)
+- **`_includes/theme-toggle.html`** — theme button, used in the nav and in the homepage hero
 - **`_includes/hero.html`** — homepage hero section with social links
 - **`_includes/footer.html`** — footer
 
@@ -56,7 +57,8 @@ Theme switching is CSS-based: `data-theme="light"` or `data-theme="dark"` attrib
 ### JavaScript (assets/js/main.js)
 - **Theme toggle**: cycles light → dark → system, stored in `localStorage.themePref` (legacy `theme` key is migrated)
 - **System theme listener**: updates theme when the preference is `system` (the default)
-- **Homepage nav**: transparent over the hero, turns solid with the logo once the hero title scrolls away (`.is-scrolled`)
+- **Homepage nav**: hidden over the hero, appears once the hero title scrolls away (`.nav--home`, `.is-scrolled`)
+- **Article nav**: transparent over the cover, turns solid when the title reaches it (`.nav--cover`, `.is-scrolled`)
 - **Article TOC**: reveal and active-section highlight
 - **Lightbox**: click or Enter/Space on article images; Escape closes
 - **Console easter egg**: greeting plus `ls()` and `cat(name)`, which read the sitemap and rendered pages (depends on `#articleContent`, `.about-bio` and `.legal-content`)

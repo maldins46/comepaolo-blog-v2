@@ -7,10 +7,10 @@
   transition: border-color var(--transition-theme);
 }
 
-// Slide under the transparent homepage bar (56px + 1px border)
+// Slide under the hidden homepage bar (56px + 1px border)
 .nav--home + .hero {
   margin-top: -57px;
-  padding-top: 113px;
+  padding-top: 96px;
 }
 
 .hero-bg {
@@ -126,8 +126,41 @@
 .hero-links {
   margin-top: 24px;
   display: flex;
+  align-items: center;
   gap: 8px 18px;
   flex-wrap: wrap;
+}
+
+// The theme button, dressed as one of the hero links
+.hero-theme.theme-toggle {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px dashed var(--border);
+  border-radius: 0;
+  line-height: inherit;
+
+  &:hover {
+    transform: none;
+    border-color: var(--accent);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: inherit;
+  }
+
+  // Two glyphs in one icon: larger, without making the row taller
+  .icon-system {
+    width: 18px;
+    height: 18px;
+    margin: -2px;
+  }
+
+  @media (max-width: 640px) { border: none; }
 }
 
 .hero-link {
