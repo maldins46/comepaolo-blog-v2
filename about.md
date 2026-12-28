@@ -8,25 +8,22 @@ permalink: /about/
   <div class="about-intro">
     <img src="{{ site.baseurl }}/assets/images/profile.jpg" width="96" height="96" alt="Riccardo Maldini" class="about-avatar">
     <div class="about-text">
-      <h1>Who I am, and what's this space</h1>
+      <h1>Who I am, and what this space is</h1>
       <div class="about-bio">
         <p>
-          What's the purpose of owning a personal blog in 2026?
+          I'm <strong>Riccardo Maldini</strong>, a <strong>software engineer</strong>. I was born and raised in Jesi, a small town in central Italy, moved here and there around the peninsula for a while, and am now based in Milan. I came here for work, but then I fell in love with the city.
         </p>
         <p>
-          With all the AI tools at our disposal, I could easily fill this website with flawless, AI-generated technical articles. Or maybe just turn this into an anonymous portfolio website. Is this just another sloppy AI page?
+          <strong>Comepaolo</strong> is the kind of nickname you cook up in high school. I used it on social media for a while, and it came out so iconic that I decided to keep it as my signature on projects.
         </p>
         <p>
-          The short answer is no, obviously. My name is <strong>Riccardo Maldini</strong>, and this is my personal blog. This is where I've decided to collect my thoughts, projects, things I've done, and ideas I've had.
+          So, what's the purpose of this space? Well, let's start with what it is not. I'm not here to promote any product I've made, nor to create some AI slop just to have a CV. I'd be a hypocrite if I said it's all handwritten, though: I'm not a native English speaker, and having a second pair of robotic eyes reviewing this is fundamental, also because I'm a stickler for detail. I am the commander of my swarm of agents, the first person to carefully draft each bit of every article, and the one who re-reviews everything here.
         </p>
         <p>
-          I'm a <strong>software engineer</strong>, currently based in Milan. I was born and raised in Jesi, a small town in central Italy. I moved to Milan for work and because (unpopular opinion) I actually like the city.
+          This is just a place for personal <strong>retrospective</strong>, primarily shaped for me: to document past projects, make sure I don't forget the lessons I've learned, and value the path that brought me here.
         </p>
         <p>
-          Writing is how we clarify our thoughts, share our projects, and truly master a topic. It forces us to slow down and deepen our understanding. This place is a <strong>retrospective</strong>: it's primarily a space for me, to document past projects, ensure I don't forget the lessons I've learned, and value the path that brought me here.
-        </p>
-        <p>
-          For anyone other than me, if any: enjoy the reading! For the future me: welcome back :) Time to remember what you've built during your journey.
+          For anyone other than me, if any: enjoy the read! For the future me: welcome back :) Time to remember what you've built during your journey.
         </p>
       </div>
     </div>
