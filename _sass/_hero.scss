@@ -108,7 +108,7 @@
 
 // Same mark as the nav logo, which is hidden while this title is visible
 .hero-slash {
-  margin-right: 0.06em;
+  margin-right: -0.02em; // offsets the empty space around the monospace glyph
   font-family: var(--font-mono);
   letter-spacing: 0;
   color: var(--accent);
