@@ -9,7 +9,7 @@ The personal blog of Riccardo Maldini.
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Friccardomaldini.it&label=riccardomaldini.it&up_message=online&up_color=0070B8&labelColor=1A1918)](https://riccardomaldini.it)
 [![Jekyll](https://img.shields.io/badge/Jekyll-3.10-0070B8?logo=jekyll&logoColor=white&labelColor=1A1918)](https://jekyllrb.com)
-[![License](https://img.shields.io/badge/license-Apache_2.0-0070B8?labelColor=1A1918)](LICENSE)
+[![Code license](https://img.shields.io/badge/code_license-Apache_2.0-0070B8?labelColor=1A1918)](#license)
 
 [Read the blog](https://riccardomaldini.it) · [About](https://riccardomaldini.it/about/) · [RSS](https://riccardomaldini.it/feed.xml)
 
@@ -80,3 +80,10 @@ legal/            # privacy policies and terms of my apps
 `/legal/*` hosts the privacy policies and terms of this site and of my apps: BetAssist, Iello, MotoAssist and Solaria. The Play Store links to these URLs, so they must not change. Older addresses redirect to the current ones.
 
 </details>
+
+## License
+
+- **Code** (layouts, styles, scripts, configuration): [Apache 2.0](LICENSE). Reuse it for your own blog, if you like.
+- **Content** (articles, page texts, photos, the /comepaolo name and logo): © Riccardo Maldini, all rights reserved. Quote and link freely, but please don't republish.
+
+Third-party images belong to their owners.
